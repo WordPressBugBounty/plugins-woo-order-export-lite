@@ -357,7 +357,7 @@ trait WOE_Core_Extractor {
 					$cat_ids[] = $child_id;
 				}
 			}
-			$cat_ids                = join( ',', $cat_ids );
+			$cat_ids = join(',', array_map('intval', $cat_ids));
 			$product_category_where = "SELECT  DISTINCT object_id FROM {$wpdb->term_relationships} AS product_in_cat
 						LEFT JOIN {$wpdb->term_taxonomy} AS product_category ON product_category.term_taxonomy_id = product_in_cat.term_taxonomy_id
 						WHERE product_category.term_id IN ($cat_ids)

@@ -175,9 +175,9 @@ trait WC_Order_Export_Ajax_Helpers {
 
 	public function build_and_send_file( $settings, $export = false, $browser_output = true ) {
 		$result = [];
-		if( isset($_REQUEST['ids']) ) {
-			 $ids = sanitize_text_field(wp_unslash($_REQUEST['ids'])); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			 $ids = array_filter(explode( ",",$ids));
+		if( isset($_REQUEST['ids']) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			 $ids = sanitize_text_field(wp_unslash($_REQUEST['ids']));// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			 $ids = array_filter( array_map('intval', explode( ",",$ids)) );
 		} else
 			$ids = [];
 		$filename = WC_Order_Export_Engine::build_file_full( $settings, '', 0, $ids );

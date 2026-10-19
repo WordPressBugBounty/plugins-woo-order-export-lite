@@ -598,10 +598,10 @@ class WC_Order_Export_Engine {
 		} elseif ( $make_mode == 'preview' ) {
                         if (preg_match('/setup_field_/i', $sort_field)) {
                             $sql .= apply_filters( "woe_sql_get_order_ids_order_by",
-					" ORDER BY order_id DESC" ) . " LIMIT " . ( $limit !== false ? $limit : 1 );
+					" ORDER BY order_id DESC" ) . " LIMIT " . ( $limit !== false ? intval( $limit ) : 1 );
                         } else {
                             $sql .= apply_filters( "woe_sql_get_order_ids_order_by",
-					" ORDER BY " . $settings['sort'] . " " . $settings['sort_direction'] ) . " LIMIT " . ( $limit !== false ? $limit : 1 );
+					" ORDER BY " . $settings['sort'] . " " . $settings['sort_direction'] ) . " LIMIT " . ( $limit !== false ? intval( $limit ) : 1 );
                         }
 
 		} elseif ( $make_mode == 'partial' ) {

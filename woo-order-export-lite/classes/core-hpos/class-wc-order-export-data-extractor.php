@@ -750,7 +750,7 @@ class WC_Order_Export_Data_Extractor {
 
 		//top_level
 		//setup order types to work with
-		$order_types = array( "'" . self::$object_type . "'" );
+		$order_types = array( "'" . esc_sql( self::$object_type ) . "'" );
 		$order_types = join( ",", apply_filters( "woe_sql_order_types", $order_types ) );
 
 		$where = array( "orders.type in ($order_types)" );
