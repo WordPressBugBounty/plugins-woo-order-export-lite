@@ -1,3 +1,35 @@
+function woe_get_column_name( position ) {
+	var name = '';
+	while ( position > 0 ) {
+		position--;
+		name = String.fromCharCode( 65 + position % 26 ) + name;
+		position = Math.floor( position / 26 );
+	}
+	return name;
+}
+
+function woe_update_column_names() {
+	var fields = jQuery( '#order_fields' );
+	var show_names = [ 'XLS', 'CSV' ].indexOf( output_format ) > -1;
+	fields.toggleClass( 'woe-show-column-names', show_names );
+	fields.find( '.woe-field-position' ).remove();
+
+	var position = 0;
+	fields.find( 'li.mapping_row' ).each( function () {
+		var row = jQuery( this );
+		if ( row.is( '.ui-sortable-placeholder' ) || row.css( 'display' ) === 'none' ) {
+			return;
+		}
+		var controls = jQuery( '<span class="woe-field-position"><span class="woe-drag-handle" aria-hidden="true"></span></span>' );
+		if ( show_names && row.parent().is( '#order_fields' ) && ! row.is( '.flat-products-group, .flat-coupons-group' ) ) {
+			jQuery( '<span class="woe-column-name"></span>' )
+				.text( woe_get_column_name( ++position ) )
+				.appendTo( controls );
+		}
+		controls.appendTo( row.children( '.mapping_col_1' ) );
+	} );
+}
+
 function woe_create_selected_fields( old_output_format, format, format_changed ) {
 
 	var $old_format_order_fields = jQuery( "#order_fields" ).clone();
@@ -625,6 +657,7 @@ function woe_activate_draggable_field( el, segment, format ) {
 function woe_check_sortable_groups() {
 	jQuery( '#sortable_products' ).closest( '.mapping_row' ).toggle( ! ! jQuery( '#sortable_products li' ).length );
 	jQuery( '#sortable_coupons' ).closest( '.mapping_row' ).toggle( ! ! jQuery( '#sortable_coupons li' ).length );
+	woe_update_column_names();
 }
 
 //for XML labels
@@ -726,6 +759,7 @@ function woe_make_repeat_options( index ) {
 
 function woe_remove_custom_field( item ) {
 	jQuery( item ).parent().parent().remove();
+	woe_update_column_names();
 	return false;
 }
 
@@ -1110,6 +1144,7 @@ function woe_check_setup_fields_to_sort() {
 }
 
 function woe_add_setup_fields_to_sort() {
+	woe_update_column_names();
 
     var value = jQuery( 'select[name="settings[sort]"]').val();
 
@@ -1991,6 +2026,9 @@ jQuery( document ).ready( function ( $ ) {
 		$( '#unselected_fields_list .settings-segment#' + segment + '_unselected_segment' ).addClass( 'active' );
 
 	} );
+
+	jQuery( '#summary_report_by_products_checkbox, #summary_report_by_customers_checkbox' )
+		.on( 'change', woe_update_column_names );
 
 	setTimeout( function () {
 		jQuery( "#summary_report_by_products_checkbox" ).trigger( 'change', 'onstart' );

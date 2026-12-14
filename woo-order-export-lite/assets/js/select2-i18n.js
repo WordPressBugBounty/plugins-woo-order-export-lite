@@ -47,27 +47,26 @@ jQuery.fn.extend( {
 					},
 					cache: true
 				},
-				escapeMarkup: function ( markup ) {
-					return markup;
-				}, // let our custom formatter work
 				minimumInputLength: minimumInputLength,
 				templateResult: function ( item ) {
+					var $row = jQuery( '<div>' );
+					var $result = jQuery( '<div>', {class: 'weo_clearfix'} ).append( $row );
 
-					var markup = '<div class="weo_clearfix">' +
-					             '<div>';
-
-					if ( typeof item.photo_url !== "undefined" ) {
-						markup += '<img src="' + item.photo_url + '" style="width: 20%;float:left;" />';
+					if ( typeof item.photo_url !== 'undefined' ) {
+						$row.append(
+							jQuery( '<img>', {alt: ''} )
+								.attr( 'src', item.photo_url )
+								.css( {width: '20%', float: 'left'} )
+						);
 					}
 
-					markup += '<div style="width:75%;float:left;  padding: 5px;">' + item.text + '</div>' +
-					          '</div>' +
-					          '</div><div style="clear:both"></div>';
+					$row.append(
+						jQuery( '<div>' )
+							.css( {width: '75%', float: 'left', padding: '5px'} )
+							.text( item.text == null ? '' : item.text )
+					);
 
-					return markup;
-				},
-				templateSelection: function ( item ) {
-					return item.text;
+					return $result.add( jQuery( '<div>' ).css( 'clear', 'both' ) );
 				},
 			};
 

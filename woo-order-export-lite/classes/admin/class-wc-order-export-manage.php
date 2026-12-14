@@ -565,12 +565,14 @@ class WC_Order_Export_Manage {
 			$all_jobs = $options;// just replace
 		} elseif ( $mode == self::EXPORT_SCHEDULE ) {
 			if ( $id ) {
+				$options['created_at'] = isset( $all_jobs[ $id ] ) ? ( $all_jobs[ $id ]['created_at'] ?? 0 ) : time();
 				$options['schedule']['last_run']         = isset( $all_jobs[ $id ] ) ? $all_jobs[ $id ]['schedule']['last_run'] : current_time( "timestamp", 0 );
 				$options['schedule']['last_report_sent'] = isset( $all_jobs[ $id ] ) ? $all_jobs[ $id ]['schedule']['last_report_sent'] : current_time( "timestamp", 0 );
 				$options['schedule']['next_run']         = WC_Order_Export_Cron::next_event_timestamp_for_schedule( $options['schedule'], $id );
 				$all_jobs[ $id ]                         = $options;
 			} else {
 				$options['schedule']['last_run']         = current_time( "timestamp", 0 );
+				$options['created_at']                  = time();
 				$options['schedule']['last_report_sent'] = current_time( "timestamp", 0 );
 				$options['schedule']['next_run']         = WC_Order_Export_Cron::next_event_timestamp_for_schedule( $options['schedule'] );
 				$all_jobs[]                              = $options; // new job

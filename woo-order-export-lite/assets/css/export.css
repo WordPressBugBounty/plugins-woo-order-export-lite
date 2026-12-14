@@ -45,6 +45,41 @@
     min-width: 150px;
 }
 
+#order_fields.woe-show-column-names > .mapping_row > .mapping_col_1 {
+    min-width: 35px;
+    white-space: nowrap;
+}
+
+#order_fields .mapping_row > .mapping_col_1,
+#order_fields .mapping_row > .mapping_col_2 {
+    vertical-align: middle;
+}
+
+.woe-field-position {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    vertical-align: baseline;
+    padding: 0 4px;
+    white-space: nowrap;
+}
+
+.woe-column-name {
+    font-weight: 600;
+}
+
+.woe-drag-handle {
+    flex: 0 0 8px;
+    width: 8px;
+    height: 12px;
+    background: radial-gradient(circle, #6b7c89 1.2px, transparent 1.4px) 0 0 / 4px 4px;
+    cursor: grab;
+}
+
+.ui-sortable-helper .woe-drag-handle {
+    cursor: grabbing;
+}
+
 .mapping_col_3 {
     display: table-cell;
     padding: 3px;

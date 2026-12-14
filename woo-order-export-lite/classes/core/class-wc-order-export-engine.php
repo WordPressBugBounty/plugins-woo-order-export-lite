@@ -404,14 +404,14 @@ class WC_Order_Export_Engine {
 		$options['convert_serialized_values'] = $settings['convert_serialized_values'];
 		//following secton runs only for ADMIN users!
 		if ( $settings['enable_debug'] AND ! ini_get( 'display_errors' ) AND is_super_admin() ) {
-			// phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged
+			// phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged, PluginCheck.CodeAnalysis.PHPErrorReporting.IniDirectiveDisplay_errors
 			ini_set( 'display_errors', 1 );
-			// phpcs:ignore WordPress.PHP.DevelopmentFunctions.prevent_path_disclosure_error_reporting
+			// phpcs:ignore WordPress.PHP.DevelopmentFunctions.prevent_path_disclosure_error_reporting, PluginCheck.CodeAnalysis.PHPErrorReporting.DirectErrorReportingCall
 			$old_error_reporting = error_reporting( E_ALL );
 			add_action( 'woe_export_finished', function () use ( $old_error_reporting ) {
-				// phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged
+				// phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged, PluginCheck.CodeAnalysis.PHPErrorReporting.IniDirectiveDisplay_errors
 				ini_set( 'display_errors', 0 );
-				// phpcs:ignore WordPress.PHP.DevelopmentFunctions.prevent_path_disclosure_error_reporting
+				// phpcs:ignore WordPress.PHP.DevelopmentFunctions.prevent_path_disclosure_error_reporting, PluginCheck.CodeAnalysis.PHPErrorReporting.DirectErrorReportingCall
 				error_reporting( $old_error_reporting );
 			} );
 		}
@@ -464,6 +464,7 @@ class WC_Order_Export_Engine {
 		if( !empty($settings['product_sku']) ) {
 			$sku_array = preg_split( "#,|\r?\n#", $settings['product_sku'], -1, PREG_SPLIT_NO_EMPTY ) ;
 			foreach($sku_array as $sku) {
+				if( trim($sku) === "") continue;
 				$sku = "_sku = " . $sku;
 				$settings['product_custom_fields'][] = $sku;
 			}
